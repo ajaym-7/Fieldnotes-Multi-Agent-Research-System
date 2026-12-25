@@ -3,6 +3,7 @@ import os
 import re
 import requests
 from tavily import TavilyClient
+from tavily.errors import InvalidAPIKeyError
 from bs4 import BeautifulSoup
 from readability import Document as ReadabilityDocument
 from langchain_core.documents import Document as LangChainDocument
@@ -11,7 +12,11 @@ import trafilatura
 
 load_dotenv()
 
-tavily = TavilyClient(api_key=os.getenv("TAVILY_API_KEY"))
+tavily_api_key = os.getenv("TAVILY_API_KEY")
+if not tavily_api_key:
+    raise RuntimeError("TAVILY_API_KEY is not set in the environment.")
+
+tavily = TavilyClient(api_key=tavily_api_key)
 
 @tool
 def web_search(query: str, max_results: int = 5) -> str:
@@ -25,12 +30,17 @@ def web_search(query: str, max_results: int = 5) -> str:
     Returns:
         str: A string containing the search results.
     """
-    response = tavily.search(query=query, max_results=max_results)
-    out = []
+    try:
+        response = tavily.search(query=query, max_results=max_results)
+    except InvalidAPIKeyError as exc:
+        raise RuntimeError(
+            "Tavily rejected TAVILY_API_KEY. Verify that the key is valid."
+        ) from exc
 
+    out = []
     for result in response["results"]:
         out.append(f"Title: {result['title']}\nURL: {result['url']}\nSnippet: {result['content'][:300]}\n")
-    return  "\n----\n".join(out)
+    return "\n----\n".join(out) or "No search results found."
 
 @tool
 def scrape_url(url: str) -> LangChainDocument:

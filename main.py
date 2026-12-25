@@ -1,8 +1,6 @@
-from src.tools.tools import scrape_url, web_search
+from src.pipelines.pipeline import run_research_pipeline
 
 if __name__ == "__main__":
-    output = web_search.invoke("Latest stocks news", max_results=5)
-    #print(output)
-
-    doc = scrape_url.invoke("http://economictimes.indiatimes.com/markets/stocks/news")
-    print(doc.page_content)
+    topic = input("Enter the research topic: ")
+    results = run_research_pipeline(topic)
+    print("\nFinal Results: \n", results)
