@@ -4,6 +4,8 @@ langchain-core
 langchain-community
 langchain-google-genai
 streamlit
+fastapi
+uvicorn
 
 # Tavily dependencies
 tavily-python
