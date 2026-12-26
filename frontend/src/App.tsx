@@ -76,6 +76,8 @@ type ActiveRun = {
   stages: StageMap
 }
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '')
+
 const stageDetails: Array<{
   id: StageId
   title: string
@@ -398,7 +400,7 @@ function App() {
     setActiveRun({ chatId, turnId, stages: emptyStages() })
 
     try {
-      const response = await fetch('/api/research', {
+      const response = await fetch(`${API_BASE_URL}/api/research`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ topic, context }),

@@ -5,6 +5,8 @@ streams progress through search, source reading, report writing, and review.
 Chats are saved in the browser and can be continued with earlier findings as
 context.
 
+![Fieldnotes](assets/Architecture%20multi%20agent%20research%20system.svg)
+
 ## Technologies
 
 - **Frontend:** React, TypeScript, Vite, Tailwind CSS, shadcn/ui
